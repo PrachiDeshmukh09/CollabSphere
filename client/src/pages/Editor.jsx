@@ -4,7 +4,7 @@ import MDEditor from "@uiw/react-md-editor";
 import AIchat from "../components/Aichat";
 import NoteCard from "../components/NoteCard";
 
-function Editor() {
+function Editor(){
   const { id } = useParams();
   const navigate = useNavigate();
 
