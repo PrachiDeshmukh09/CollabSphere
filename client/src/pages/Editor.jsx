@@ -166,7 +166,6 @@ function Editor(){
       <AIchat text={content} />
 
       <h2>My Notes</h2>
-
       {notes.length === 0 ? (
         <p>No notes found</p>
       ) : (

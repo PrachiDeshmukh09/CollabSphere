@@ -108,52 +108,39 @@ function Dashboard() {
     }
   }
   async function generateReadme(project) {
-    try {
-      setLoading(true);
-      setReadme(null);
+  try {
+    setLoading(true);
+    setReadme(null);
 
-      const res = await fetch("http://localhost:5000/api/ai/readme", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          projectName: project.name,
-          description: project.description
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message);
-      }
-
-      setReadme({
+    const res = await fetch("http://localhost:5000/api/ai/readme", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({
         projectName: project.name,
-        result: data.result
-      });
-    } catch (error) {
-      alert(error.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-  function downloadReadme() {
-    if (!readme) return;
-
-    const blob = new Blob([readme.result], {
-      type: "text/markdown"
+        description: project.description
+      })
     });
 
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "README.md";
-    link.click();
-    window.URL.revokeObjectURL(url);
-  }
+    const data = await res.json();
 
+    if (!res.ok) {
+      throw new Error(data.message);
+    }
+
+    setReadme({
+      projectName: project.name,
+      result: data.result
+    });
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    setLoading(false);
+  }
+}
   async function deleteProject(id) {
     if (!window.confirm("Delete this project?")) return;
     const res = await fetch(`http://localhost:5000/api/projects/${id}`, {
@@ -203,11 +190,8 @@ function Dashboard() {
           <div>
             <p className="welcome-tag">YOUR WORKSPACE</p>
             <h2>Welcome to CollabSphere 👋</h2>
-            <p>
-              Manage your projects, collaborate and create something amazing.
-            </p>
+            <p>Manage your projects, collaborate and create something amazing</p>
           </div>
-
           <div className="welcome-icon">✦</div>
         </div>
 
@@ -231,7 +215,6 @@ function Dashboard() {
           </div>
 
         </div>
-
         <section className="dash-section">
           <div className="section-heading">
             <div>
@@ -267,14 +250,12 @@ function Dashboard() {
               <h2>Create New Project</h2>
               <p>Start a new workspace for your ideas.</p>
             </div>
-
             <span className="section-icon">🚀</span>
           </div>
 
           <form onSubmit={createProject}>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter project name" required />
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Write project description..." required />
-
             <button className="primary-btn">+ Create Project</button>
           </form>
         </section>
@@ -298,7 +279,6 @@ function Dashboard() {
             ) : (
               projects.map((project) => (
                 <div className="project-card" key={project._id}>
-
                   <div className="project-title">
                     <span>📁</span>
                     <h3>{project.name}</h3>
@@ -307,58 +287,25 @@ function Dashboard() {
                   <p>{project.description}</p>
 
                   <div className="project-actions">
-                    <button onClick={() => navigate(`/editor/${project._id}`)}>
-                      📝 Editor
-                    </button>
-
-                    <button onClick={() => navigate(`/files/${project._id}`)}>
-                      📂 Files
-                    </button>
-
-                    <button onClick={() => shareProject(project._id)}>
-                      🔗 Share
-                    </button>
-
-                    <button
-                      onClick={() => generateReadme(project)}
-                      disabled={loading}
-                    >
-                      ✨ Generate README
-                    </button>
+                    <button onClick={() => navigate(`/editor/${project._id}`)}>📝 Editor</button>
+                    <button onClick={() => navigate(`/files/${project._id}`)}>📂 Files</button>
+                    <button onClick={() => shareProject(project._id)}>🔗 Share</button>
+                    <button  onClick={() => generateReadme(project)}disabled={loading}>✨ Generate README</button>
+                     
                   </div>
 
                   <div className="members-box">
                     <h4>Team Members</h4>
-
                     {project.members?.map((member) => (
-                      <p key={member._id}>
-                        👤 {member.name} - {member.email}
-                      </p>
+                      <p key={member._id}>👤 {member.name} - {member.email}</p>
+                       
                     ))}
                   </div>
 
-                  <input
-                    value={emails[project._id] || ""}
-                    onChange={(e) =>
-                      setEmails({
-                        ...emails,
-                        [project._id]: e.target.value
-                      })
-                    }
-                    placeholder="Enter member email"
-                  />
-
-                  <button onClick={() => addMember(project._id)}>
-                    + Add Member
-                  </button>
-
-                  <button
-                    className="delete-btn"
-                    onClick={() => deleteProject(project._id)}
-                  >
-                    Delete Project
-                  </button>
-
+                  <input  value={emails[project._id] || ""}onChange={(e) =>setEmails({...emails, [project._id]: e.target.value})} placeholder="Enter member email"/>
+                  <button onClick={() => addMember(project._id)}>+ Add Member</button>
+                  <button className="delete-btn"onClick={() => deleteProject(project._id)}> Delete Project</button>
+                    
                 </div>
               ))
             )}
@@ -375,10 +322,7 @@ function Dashboard() {
           <section className="dash-section">
             <h2>📄 README - {readme.projectName}</h2>
 
-            <button className="primary-btn" onClick={downloadReadme}>
-              Download README.md
-            </button>
-
+            <button className="primary-btn" onClick={downloadReadme}>Download README.md</button>
             <pre>{readme.result}</pre>
           </section>
         )}
@@ -386,5 +330,4 @@ function Dashboard() {
     </div>
   );
 }
-
 export default Dashboard;

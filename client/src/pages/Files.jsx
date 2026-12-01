@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
@@ -13,6 +12,7 @@ function Files() {
   const API = "http://localhost:5000/api/files";
   const AI_API = "http://localhost:5000/api/ai";
   const token = localStorage.getItem("token");
+  // Uploaded files fetch karna//
   async function getFiles() {
     try {
       const response = await fetch(`${API}/${id}`, {
@@ -31,6 +31,7 @@ function Files() {
       alert(error.message);
     }
   }
+  // File upload karna//
   async function uploadFile(e) {
     e.preventDefault();
     if (!file) {
