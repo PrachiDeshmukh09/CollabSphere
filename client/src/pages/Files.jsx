@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams,useNavigate } from "react-router-dom";
 
 function Files() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [files, setFiles] = useState([]);
   const [explanation, setExplanation] = useState("");
@@ -165,7 +166,10 @@ function Files() {
   return (
     <div>
       <h1>Project Files</h1>
-      <form onSubmit={uploadFile}>
+<button type="button" onClick={() => navigate(-1)}>Back</button>
+  
+ 
+     <form onSubmit={uploadFile}>
         <input type="file" onChange={(e) => setFile(e.target.files[0])} />
         <button type="submit">Upload File</button>
       </form>

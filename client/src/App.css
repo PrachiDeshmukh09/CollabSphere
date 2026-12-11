@@ -216,8 +216,6 @@ textarea {
    6. REGISTER PAGE FALLBACK
 ========================================= */
 
-/* Register screen with password field */
-
 #root:has(input[type="password"]) {
   min-height: 100vh;
 }
@@ -439,7 +437,111 @@ textarea {
 
 
 /* =========================================
-   12. NOTES EDITOR
+   12. MARKDOWN EDITOR
+========================================= */
+
+/* Main Editor */
+
+.w-md-editor {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow) !important;
+  overflow: hidden;
+}
+
+/* Toolbar */
+
+.w-md-editor-toolbar {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.w-md-editor-toolbar li > button {
+  color: var(--text) !important;
+}
+
+.w-md-editor-toolbar li > button:hover,
+.w-md-editor-toolbar li > button:focus {
+  background-color: var(--bg) !important;
+  color: var(--accent) !important;
+}
+
+/* Typing Area */
+
+.w-md-editor-text,
+.w-md-editor-text textarea,
+.w-md-editor-text-input,
+.w-md-editor-text-pre,
+.w-md-editor-text-pre > code {
+  background-color: var(--input-bg) !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  caret-color: var(--accent) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+/* Placeholder */
+
+.w-md-editor-text-input::placeholder {
+  color: var(--muted) !important;
+  -webkit-text-fill-color: var(--muted) !important;
+  opacity: 1;
+}
+
+/* Preview Area */
+
+.w-md-editor-preview {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  padding: 20px !important;
+}
+
+/* Preview Text */
+
+.wmde-markdown,
+.wmde-markdown p,
+.wmde-markdown li,
+.wmde-markdown blockquote,
+.wmde-markdown h1,
+.wmde-markdown h2,
+.wmde-markdown h3,
+.wmde-markdown h4,
+.wmde-markdown h5,
+.wmde-markdown h6 {
+  color: var(--text) !important;
+}
+
+/* Preview Links */
+
+.wmde-markdown a {
+  color: var(--accent) !important;
+}
+
+/* Code Styling */
+
+.wmde-markdown code {
+  color: var(--text) !important;
+  background-color: var(--bg) !important;
+}
+
+.wmde-markdown pre {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* Editor Divider */
+
+.w-md-editor-bar {
+  background-color: var(--border) !important;
+}
+
+
+/* =========================================
+   13. LEGACY CODEMIRROR SUPPORT
 ========================================= */
 
 .CodeMirror {
@@ -503,7 +605,7 @@ textarea {
 
 
 /* =========================================
-   13. GEMINI AI
+   14. GEMINI AI
 ========================================= */
 
 .gemini-section {
@@ -530,7 +632,7 @@ textarea {
 
 
 /* =========================================
-   14. FILES AND CODE
+   15. FILES AND CODE
 ========================================= */
 
 pre {
@@ -554,7 +656,7 @@ iframe {
 
 
 /* =========================================
-   15. NOTES PAGE
+   16. NOTES PAGE
 ========================================= */
 
 .dashboard.login-page {
@@ -580,7 +682,7 @@ iframe {
 
 
 /* =========================================
-   16. SCROLLBAR
+   17. SCROLLBAR
 ========================================= */
 
 ::-webkit-scrollbar {
@@ -598,7 +700,7 @@ iframe {
 
 
 /* =========================================
-   17. RESPONSIVE DESIGN
+   18. RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 768px) {
@@ -645,7 +747,7 @@ iframe {
 
 
 /* =========================================
-   18. SMALL MOBILE
+   19. SMALL MOBILE
 ========================================= */
 
 @media (max-width: 480px) {
